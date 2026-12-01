@@ -18,7 +18,7 @@
 
     <ItemGroup>
         <PackageReference Include="Soenneker.Utils.Test" Version="11.0.349" />
-        <PackageReference Include="Soenneker.Tests.HostedUnit" Version="11.0.400" />
+        <PackageReference Include="Soenneker.Tests.HostedUnit" Version="11.0.401" />
         <PackageReference Include="Soenneker.Blazor.MockJsRuntime" Version="11.0.369" />
         <PackageReference Include="TUnit" Version="1.90.1" />
     </ItemGroup>
