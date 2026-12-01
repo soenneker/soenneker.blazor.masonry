@@ -47,12 +47,12 @@
     <ItemGroup>
         <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.147" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1871" />
-<PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.154" />
+<PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.155" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.11" />
     </ItemGroup>
     <ItemGroup>
-        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.96" PrivateAssets="all" />
+        <PackageReference Include="Soenneker.Gen.Web.Minifier" Version="11.0.97" PrivateAssets="all" />
     </ItemGroup>
 </Project>
