@@ -45,9 +45,9 @@
     </ItemGroup>
 
     <ItemGroup>
-        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.149" />
+        <PackageReference Include="Soenneker.Asyncs.Initializers" Version="11.0.150" />
         <PackageReference Include="Soenneker.Blazor.Utils.ResourceLoader" Version="11.0.1882" />
-<PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.157" />
+<PackageReference Include="Soenneker.Lepton.Suite" Version="11.0.158" />
     </ItemGroup>
     <ItemGroup>
         <PackageReference Include="Soenneker.Blazor.Extensions.IJSObjectReferences" Version="11.0.11" />
