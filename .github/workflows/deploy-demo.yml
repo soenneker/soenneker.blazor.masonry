@@ -2,8 +2,6 @@ name: deploy-demo
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -24,9 +22,9 @@ env:
   NUGET_XMLDOC_MODE: skip
 
 jobs:
-  deploy-demo:
+
+  build-demo:
     runs-on: ubuntu-latest
-    environment: github-pages
     steps:
       - uses: actions/checkout@v7
         with:
@@ -57,6 +55,16 @@ jobs:
         with:
           path: test/Soenneker.Blazor.Masonry.Demo/bin/Release/net11.0/publish/wwwroot
 
+  deploy-demo:
+    needs: build-demo
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
