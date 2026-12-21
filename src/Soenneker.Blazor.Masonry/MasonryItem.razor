@@ -12,19 +12,33 @@
 
     private static readonly Dictionary<string, object?> _defaultAttributes = new(1) { ["class"] = "masonry-item" };
 
-    private IReadOnlyDictionary<string, object?> MergedAttributes =>
-        MergeAttributesWithClass(Attributes, "masonry-item");
+    private Dictionary<string, object?>? _merged;
+    private string? _previousClass;
+    private string? _combinedClass;
 
-    private static IReadOnlyDictionary<string, object?> MergeAttributesWithClass(Dictionary<string, object?>? attributes, string additionalClass)
+    private IReadOnlyDictionary<string, object?> MergedAttributes =>
+        MergeAttributesWithClass(Attributes);
+
+    private IReadOnlyDictionary<string, object?> MergeAttributesWithClass(Dictionary<string, object?>? attributes)
     {
+        const string additionalClass = "masonry-item";
+        _merged?.Clear();
         if (attributes is null || attributes.Count == 0)
             return _defaultAttributes;
 
-        var merged = new Dictionary<string, object?>(attributes);
+        Dictionary<string, object?> merged = _merged ??= new(attributes.Count + 1);
+        foreach (var attribute in attributes)
+            merged.Add(attribute.Key, attribute.Value);
 
         if (merged.TryGetValue("class", out object? existingClassObj) && existingClassObj is string existingClass)
         {
-            merged["class"] = $"{existingClass} {additionalClass}";
+            if (_previousClass != existingClass)
+            {
+                _previousClass = existingClass;
+                _combinedClass = $"{existingClass} {additionalClass}";
+            }
+
+            merged["class"] = _combinedClass;
         }
         else
         {
